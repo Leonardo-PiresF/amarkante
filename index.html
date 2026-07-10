@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amarkante | Gestão de Processos</title>
+  <meta name="description" content="Consultoria em Gestão Empresarial em Maceió, AL. 20 anos transformando PMEs com o método GPS (Gestão Por Setor)." />
+  <link rel="canonical" href="https://amarkanteconsultoria.com.br/" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=Cormorant+Garamond:ital,wght@0,700;1,400;1,700&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+
+  <!-- AOS -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+  <style>
+    /* ================================================
+       AMARKANTE — Landing Page
+       Referência visual: site-Mandala (Leonardo-PiresF)
+       Acento: Vermelho #C31027 em vez de azul
+       Tipografia: Space Grotesk (display) + DM Sans (corpo)
+       ================================================ */
+
+    /* ── TOKENS ── */
+    :root {
+      --bg:        #f5f5f3;
+      --bg-1:      #ffffff;
+      --bg-2:      #ebebeb;
+      --dark:      #0a0a0a;
+      --text:      #0a0a0a;
+      --text-dim:  #5a5a5a;
+      --text-faint:#9a9a9a;
+      --border:    rgba(0,0,0,.1);
+      --border-s:  rgba(0,0,0,.18);
+      --red:       #C31027;
+      --red-dim:   #9A000C;
+      --red-glow:  rgba(195,16,39,.1);
+      --red-tint:  rgba(195,16,39,.06);
+      --font-display: 'Space Grotesk', system-ui, sans-serif;
+      --font-body:    'DM Sans', system-ui, sans-serif;
+      --radius:    16px;
+      --radius-pill: 999px;
+      --header-h:  72px;
+    }
+
+    /* ── RESET ── */
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; }
+    body { background:var(--bg); color:var(--text); font-family:var(--font-body); overflow-x:hidden; -webkit-font-smoothing:antialiased; }
+    a { text-decoration:none; color:inherit; }
+    li { list-style:none; }
+    img { display:block; max-width:100%; }
+    ::-webkit-scrollbar { width:6px; }
+    ::-webkit-scrollbar-track { background:var(--bg); }
+    ::-webkit-scrollbar-thumb { background:var(--red); border-radius:3px; }
+
+    /* ── CONTAINER ── */
+    .wrap { width:100%; max-width:1320px; margin:0 auto; padding:0 2rem; }
+
+    /* ── WHATSAPP FLUTUANTE ── */
+    #wppFixed {
+      position:fixed; bottom:1.5rem; right:1.5rem;
+      width:54px; height:54px; border-radius:50%;
+      background:#25D366; color:#fff; font-size:1.5rem;
+      display:flex; align-items:center; justify-content:center;
+      z-index:999; box-shadow:0 4px 20px rgba(37,211,102,.5);
+      animation: pulseWpp 2.5s infinite; transition:transform .2s;
+    }
+    #wppFixed:hover { transform:scale(1.08); }
+    @keyframes pulseWpp {
+      0%,100% { box-shadow:0 4px 20px rgba(37,211,102,.5); }
+      50%      { box-shadow:0 4px 36px rgba(37,211,102,.75); }
+    }
+
+    /* ── HEADER ── */
+    .header {
+      position:fixed; top:0; left:0; width:100%;
+      height:var(--header-h); z-index:100;
+      background:rgba(245,245,243,.92);
+      backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+      border-bottom:1px solid var(--border);
+      transition:border-color .3s, background .3s;
+    }
+    .header.on-hero {
+      background:transparent;
+      border-bottom-color:rgba(255,255,255,.1);
+    }
+    .header-inner {
+      height:100%; display:flex; align-items:center;
+      justify-content:space-between; gap:2rem;
+    }
+    .logo-wrap { display:flex; align-items:center; gap:.6rem; }
+    .logo-img { width:34px; height:34px; border-radius:8px; object-fit:cover; }
+    .logo-mark {
+      font-family:var(--font-display); font-size:1.3rem; font-weight:700;
+      letter-spacing:.01em; color:var(--red); text-transform:uppercase;
+    }
+    .header.on-hero .logo-mark { color:#fff; }
+
+    .nav-links { display:flex; align-items:center; gap:2.25rem; }
+    .nav-links a {
+      font-size:.82rem; letter-spacing:.06em; text-transform:uppercase;
+      color:var(--text-dim); font-weight:500; transition:color .2s;
+    }
+    .nav-links a:hover { color:var(--text); }
+    .header.on-hero .nav-links a { color:rgba(255,255,255,.75); }
+    .header.on-hero .nav-links a:hover { color:#fff; }
+
+    .btn-nav {
+      display:inline-flex; align-items:center; gap:.45rem;
+      font-size:.82rem; letter-spacing:.04em; text-transform:uppercase;
+      font-weight:600; color:#fff; background:var(--red);
+      padding:.6rem 1.4rem; border-radius:var(--radius-pill);
+      transition:background .2s, transform .2s;
+    }
+    .btn-nav:hover { background:var(--red-dim); transform:translateY(-1px); }
+    .header.on-hero .btn-nav { background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.3); }
+    .header.on-hero .btn-nav:hover { background:rgba(255,255,255,.25); }
+
+    /* Hamburger */
+    .hamburger { display:none; cursor:pointer; background:none; border:none; padding:4px; flex-direction:column; gap:5px; }
+    .hamburger span { display:block; width:26px; height:2px; background:var(--text); border-radius:2px; transition:transform .35s, opacity .35s; }
+    .header.on-hero .hamburger span { background:#fff; }
+    .hamburger.open span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity:0; }
+    .hamburger.open span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+
+    /* ── MENU FULLSCREEN ── */
+    .menu-fs {
+      position:fixed; inset:0; background:var(--bg); z-index:99;
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      gap:2.5rem; opacity:0; pointer-events:none; transition:opacity .4s;
+    }
+    .menu-fs.open { opacity:1; pointer-events:all; }
+    .menu-fs a {
+      font-family:var(--font-display); font-size:clamp(2.4rem,7vw,5rem);
+      font-weight:700; text-transform:uppercase; letter-spacing:0; line-height:1.15;
+      color:var(--text); transition:color .2s;
+    }
+    .menu-fs a:hover { color:var(--red); }
+    .menu-fs .btn-fs {
+      font-size:1rem; letter-spacing:.04em; text-transform:uppercase;
+      font-weight:600; color:#fff; background:var(--red);
+      padding:.9rem 2.5rem; border-radius:var(--radius-pill);
+      font-family:var(--font-body);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height:100vh; display:flex; align-items:center;
+      padding:calc(var(--header-h) + 2rem) 0 5rem;
+      position:relative; overflow:hidden;
+      background:linear-gradient(140deg, #5C0009 0%, #930016 28%, #C31027 60%, #E0102C 100%);
+    }
+    .hero::before {
+      content:''; position:absolute; inset:0;
+      background-image:radial-gradient(rgba(255,255,255,.04) 1px, transparent 1px);
+      background-size:30px 30px; pointer-events:none;
+    }
+    .hero-glow {
+      position:absolute; width:600px; height:600px; border-radius:50%;
+      background:rgba(255,100,100,.12); filter:blur(120px);
+      top:-100px; right:-100px; pointer-events:none;
+    }
+    .hero-inner { text-align:center; position:relative; z-index:2; }
+    .hero-logo-wrap {
+      width:90px; height:90px; border-radius:20px; background:#fff;
+      display:inline-flex; align-items:center; justify-content:center;
+      margin-bottom:1.75rem; box-shadow:0 12px 40px rgba(0,0,0,.2); overflow:hidden;
+    }
+    .hero-logo-wrap img { width:100%; height:100%; object-fit:cover; }
+    .hero-brand {
+      font-family:var(--font-display); font-size:clamp(2.8rem,8vw,6rem);
+      font-weight:700; color:#fff; letter-spacing:.1em; text-transform:uppercase;
+      line-height:1; margin-bottom:.4rem;
+    }
+    .hero-tagline {
+      font-size:.85rem; font-weight:400; letter-spacing:.2em; text-transform:uppercase;
+      color:rgba(255,255,255,.5); margin-bottom:2.5rem;
+    }
+    .hero-ctas { display:flex; align-items:center; justify-content:center; gap:1rem; flex-wrap:wrap; margin-bottom:4rem; }
+    .btn-primary {
+      display:inline-flex; align-items:center; gap:.5rem;
+      font-size:.88rem; letter-spacing:.04em; text-transform:uppercase; font-weight:700;
+      color:var(--red); background:#fff; padding:.9rem 2rem; border-radius:var(--radius-pill);
+      transition:background .2s, transform .2s, color .2s;
+    }
+    .btn-primary:hover { background:var(--bg); transform:translateY(-2px); }
+    .btn-ghost-w {
+      display:inline-flex; align-items:center; gap:.5rem;
+      font-size:.88rem; letter-spacing:.04em; text-transform:uppercase; font-weight:500;
+      color:rgba(255,255,255,.8); border:1px solid rgba(255,255,255,.3);
+      padding:.9rem 2rem; border-radius:var(--radius-pill);
+      transition:color .2s, border-color .2s;
+    }
+    .btn-ghost-w:hover { color:#fff; border-color:rgba(255,255,255,.7); }
+
+    /* Stats caixa — mesmo padrão Mandala */
+    .hero-stats {
+      display:inline-flex; align-items:stretch;
+      border:1px solid rgba(255,255,255,.15);
+      border-radius:var(--radius); overflow:hidden; background:rgba(255,255,255,.06);
+    }
+    .hstat { padding:1.2rem 1.75rem; border-right:1px solid rgba(255,255,255,.12); flex:1; }
+    .hstat:last-child { border-right:none; }
+    .hstat-n {
+      font-family:var(--font-display); font-size:2rem; font-weight:700;
+      color:#fff; letter-spacing:0; line-height:1;
+    }
+    .hstat-n .u { color:rgba(255,255,255,.6); font-size:1.1rem; }
+    .hstat-l { font-size:.7rem; letter-spacing:.07em; text-transform:uppercase; color:rgba(255,255,255,.5); margin-top:.3rem; }
+    .hero-wave { position:absolute; bottom:-1px; left:0; right:0; height:90px; background:var(--bg); clip-path:ellipse(60% 100% at 50% 100%); }
+
+    /* ── TICKER ── */
+    .ticker-wrap { overflow:hidden; background:var(--bg-1); border-top:1px solid var(--border); border-bottom:1px solid var(--border); padding:.85rem 0; }
+    .ticker-track { display:flex; align-items:center; white-space:nowrap; animation:tick 36s linear infinite; }
+    @keyframes tick { from{transform:translateX(0);} to{transform:translateX(-50%);} }
+    .ticker-track .t { font-size:.7rem; letter-spacing:.13em; text-transform:uppercase; color:var(--text-dim); padding:0 1.4rem; font-weight:500; }
+    .ticker-track .d { color:var(--red); font-size:.45rem; }
+
+    /* ── SECTION BASE ── */
+    section { padding:8rem 0; }
+    .s-label {
+      display:inline-block; font-size:.7rem; letter-spacing:.12em; text-transform:uppercase; font-weight:600;
+      color:var(--red); border:1px solid rgba(195,16,39,.3); background:rgba(195,16,39,.06);
+      padding:.35rem .9rem; border-radius:var(--radius-pill); margin-bottom:1.25rem;
+    }
+    .s-title {
+      font-family:var(--font-display); font-size:clamp(2rem,4vw,3.4rem);
+      font-weight:700; letter-spacing:0; text-transform:uppercase;
+      line-height:1.22; color:var(--text); margin-bottom:1rem;
+    }
+    .s-title .ac { color:var(--red); }
+    .s-title .lt { font-weight:300; color:var(--text-dim); }
+    .s-sub { font-size:1rem; line-height:1.78; color:var(--text-dim); font-weight:300; max-width:560px; margin-bottom:3rem; }
+    .s-sub.center { text-align:center; margin-left:auto; margin-right:auto; }
+
+    /* ── SOBRE ── */
+    .s-sobre { background:var(--bg-1); }
+    .sobre-grid { display:grid; grid-template-columns:1fr 1px 1fr; margin-top:4rem; }
+    .sobre-vl { background:var(--border); }
+    .sobre-l { padding-right:4.5rem; }
+    .sobre-r { padding-left:4.5rem; }
+    .sobre-h {
+      font-family:'Cormorant Garamond', serif; font-size:clamp(2rem,4vw,3.2rem);
+      font-weight:700; line-height:1.1; letter-spacing:-.02em; color:var(--text); margin-bottom:1.5rem;
+    }
+    .sobre-h em { font-style:italic; color:var(--red); }
+    .sobre-p { font-size:.95rem; line-height:1.82; color:var(--text-dim); font-weight:300; margin-bottom:1rem; }
+
+    /* Stats grid inline — padrão Mandala hero-stats mas vertical */
+    /* (stats extras removidos — apenas a stat bar do hero permanece) */
+
+    .sobre-quote {
+      font-family:'Cormorant Garamond', serif; font-size:1.4rem; font-style:italic;
+      line-height:1.58; color:var(--text); padding-left:1.25rem;
+      border-left:3px solid var(--red); margin-bottom:.8rem;
+    }
+    .sobre-cite { font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; font-weight:700; color:var(--text-dim); padding-left:1.25rem; margin-bottom:2.5rem; }
+
+    .sobre-pillars { display:flex; flex-direction:column; }
+    .sp { display:flex; align-items:flex-start; gap:1.2rem; padding:1.35rem 0; border-bottom:1px solid var(--border); }
+    .sp:first-child { border-top:1px solid var(--border); }
+    .sp-n { font-family:var(--font-display); font-size:.82rem; font-weight:700; color:var(--red); opacity:.6; flex-shrink:0; width:22px; padding-top:2px; }
+    .sp strong { display:block; font-size:.875rem; font-weight:600; color:var(--text); margin-bottom:.25rem; }
+    .sp p { font-size:.8rem; color:var(--text-dim); line-height:1.55; }
+
+    /* ── MÉTODO GPS ── */
+    .s-metodo { background:var(--bg); }
+    .metodo-intro { max-width:660px; margin-bottom:5rem; }
+    .metodo-intro p { font-size:1rem; line-height:1.78; color:var(--text-dim); font-weight:300; margin-top:.9rem; }
+    .gps-steps { display:flex; flex-direction:column; }
+    .gps-step { display:grid; grid-template-columns:100px 1fr; border-top:1px solid var(--border); padding:3rem 0; gap:.5rem; }
+    .gps-step:last-child { border-bottom:1px solid var(--border); }
+    .gps-num { font-family:var(--font-display); font-size:5.5rem; font-weight:700; color:var(--red); opacity:.14; line-height:.85; user-select:none; }
+    .gps-body { padding-left:.5rem; }
+    .gps-tag { font-size:.65rem; font-weight:700; letter-spacing:.15em; text-transform:uppercase; color:var(--red); margin-bottom:.5rem; }
+    .gps-title { font-family:var(--font-display); font-size:1.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0; color:var(--text); line-height:1.25; margin-bottom:.85rem; }
+    .gps-desc { font-size:.9rem; line-height:1.78; color:var(--text-dim); font-weight:300; max-width:620px; margin-bottom:1.25rem; }
+    .gps-pills { display:flex; flex-wrap:wrap; gap:.45rem; }
+    .gps-pill { font-size:.68rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--red); border:1px solid rgba(195,16,39,.3); padding:.28rem .85rem; border-radius:var(--radius-pill); }
+
+    /* ── S-FRASE TIPOGRÁFICA ── */
+    .s-frase { background:var(--bg); padding:4rem 0 3rem; overflow:hidden; user-select:none; }
+    .frase-bloco { max-width:1320px; margin:0 auto; padding:0 2rem; }
+    .frase-line { display:flex; align-items:center; margin-bottom:-.35em; }
+    .frase-line.r { justify-content:flex-end; }
+    .frase-line.c { justify-content:center; }
+    .frase-line span {
+      font-family:var(--font-display); font-size:clamp(3.5rem,11vw,9rem);
+      font-weight:700; letter-spacing:-.01em; text-transform:uppercase;
+      line-height:1; color:var(--text); white-space:nowrap;
+    }
+    .frase-line span.lt { font-weight:300; color:var(--text-dim); font-family:'Cormorant Garamond',serif; font-style:italic; }
+    .frase-line span.ac { color:var(--red); }
+    .frase-rule { flex:1; height:1px; background:rgba(0,0,0,.08); margin:0 2rem; }
+
+    /* ── SERVIÇOS — padrão sv-item Mandala ── */
+    .s-servicos { background:var(--bg-1); }
+    .servicos-head { display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:end; margin-bottom:4.5rem; }
+    .servicos-head-r { font-size:1rem; line-height:1.78; color:var(--text-dim); font-weight:300; }
+    .btn-red {
+      display:inline-flex; align-items:center; gap:.45rem;
+      font-size:.82rem; letter-spacing:.04em; text-transform:uppercase; font-weight:700;
+      color:#fff; background:var(--red); padding:.75rem 1.75rem; border-radius:var(--radius-pill);
+      transition:background .2s; align-self:flex-end;
+    }
+    .btn-red:hover { background:var(--red-dim); }
+
+    .sv-list { display:flex; flex-direction:column; gap:1rem; }
+    .sv-item {
+      display:flex; align-items:center; gap:2rem;
+      border:1px solid var(--border); border-radius:var(--radius-pill);
+      padding:1.75rem 2.25rem; background:var(--bg); cursor:default;
+      transition:border-color .25s, transform .25s, background .25s;
+    }
+    .sv-item:nth-child(even) { margin-left:4%; }
+    .sv-item:hover { border-color:var(--red); transform:translateX(5px); background:var(--bg-1); }
+    .sv-item:nth-child(even):hover { transform:translateX(-5px); }
+    .sv-num {
+      font-family:var(--font-display); font-size:2.8rem; font-weight:700;
+      color:rgba(0,0,0,.08); line-height:1; min-width:56px; transition:color .25s; letter-spacing:0;
+    }
+    .sv-item:hover .sv-num { color:var(--red); }
+    .sv-body { flex:1; }
+    .sv-body h3 { font-family:var(--font-display); font-size:1.1rem; font-weight:700; text-transform:uppercase; letter-spacing:.02em; color:var(--text); margin-bottom:.4rem; }
+    .sv-body p { font-size:.86rem; color:var(--text-dim); line-height:1.65; font-weight:300; }
+    .sv-tags { display:flex; flex-direction:column; gap:.35rem; align-items:flex-end; min-width:160px; }
+    .sv-tags span { font-size:.68rem; letter-spacing:.06em; text-transform:uppercase; color:var(--red); border:1px solid rgba(195,16,39,.3); padding:.22rem .8rem; border-radius:var(--radius-pill); white-space:nowrap; font-weight:600; }
+
+    /* ── SEGMENTOS — 1px gap grid ── */
+    .s-seg { background:var(--bg); padding:5rem 0; }
+    .seg-head { text-align:center; margin-bottom:3rem; }
+    .seg-grid {
+      display:grid; grid-template-columns:repeat(5,1fr);
+      gap:1px; border:1px solid var(--border); border-radius:var(--radius);
+      overflow:hidden; background:rgba(0,0,0,.07);
+    }
+    .seg-cell {
+      background:var(--bg-1); display:flex; flex-direction:column;
+      align-items:center; justify-content:center; gap:.85rem;
+      padding:1.75rem 1rem; transition:background .2s; cursor:default;
+    }
+    .seg-cell:hover { background:var(--bg-2); }
+    .seg-icon {
+      width:48px; height:48px; border-radius:12px;
+      background:rgba(195,16,39,.1); border:1px solid rgba(195,16,39,.2);
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.25rem; color:var(--red);
+    }
+    .seg-cell span { font-size:.78rem; letter-spacing:.04em; text-transform:uppercase; color:var(--text-dim); text-align:center; font-weight:500; }
+
+    /* ── DIFERENCIAIS — mesmo padrão Mandala ── */
+    .s-dif { background:var(--bg-1); }
+    .dif-inner { display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:start; }
+    .dif-list { display:flex; flex-direction:column; gap:.75rem; margin-top:2rem; }
+    .dif-list li {
+      display:flex; align-items:center; gap:1.25rem;
+      font-size:.95rem; color:var(--text); font-weight:400;
+      background:var(--bg); border:1px solid var(--border);
+      border-radius:var(--radius-pill); padding:1.1rem 1.75rem;
+      transition:border-color .2s;
+    }
+    .dif-list li:hover { border-color:var(--red); }
+    .dif-list li i { font-size:.9rem; color:var(--red); flex-shrink:0; }
+
+    /* Card gradiente direita — igual ao Mandala */
+    .dif-card {
+      background:var(--red);
+      border-radius:var(--radius); padding:2.75rem 2.25rem;
+      position:sticky; top:calc(var(--header-h) + 2rem);
+    }
+    .dif-card-icon { width:48px; height:48px; border-radius:12px; background:rgba(255,255,255,.15); display:flex; align-items:center; justify-content:center; font-size:1.3rem; color:#fff; margin-bottom:1.75rem; }
+    .dif-card-pre { font-size:.88rem; color:rgba(255,255,255,.6); font-weight:300; margin-bottom:.35rem; }
+    .dif-card-main { font-family:var(--font-display); font-size:1.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0; color:#fff; line-height:1.35; margin-bottom:2.25rem; }
+    .dif-card-main em { font-style:italic; font-weight:400; color:rgba(255,255,255,.65); text-transform:none; font-family:'Cormorant Garamond',serif; }
+    /* (dif-stats removido) */
+
+    /* ── DEPOIMENTOS ── */
+    .s-dep { background:var(--bg); }
+    .dep-head { text-align:center; margin-bottom:4rem; }
+    .dep-head .s-sub { margin:0 auto; }
+    .dep-featured { max-width:760px; margin:0 auto 4rem; text-align:center; }
+    .dep-stars { font-size:.8rem; color:#F5B400; letter-spacing:.1em; margin-bottom:1.5rem; }
+    .dep-ql { font-family:'Cormorant Garamond',serif; font-size:7rem; color:var(--red); line-height:.3; opacity:.12; user-select:none; }
+    .dep-text { font-family:'Cormorant Garamond',serif; font-size:clamp(1.2rem,2.5vw,1.7rem); font-style:italic; line-height:1.55; color:var(--text); margin:1.25rem 0 1.25rem; }
+    .dep-author { font-size:.76rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--text-dim); }
+    .dep-grid { display:grid; grid-template-columns:1fr 1fr; gap:0; border-top:1px solid var(--border); }
+    .dep-small { padding:2.25rem; border-right:1px solid var(--border); }
+    .dep-small:last-child { border-right:none; }
+    .dep-sm-stars { font-size:.7rem; color:#F5B400; letter-spacing:.08em; margin-bottom:.75rem; }
+    .dep-small p { font-size:.88rem; line-height:1.72; color:var(--text); font-style:italic; margin-bottom:1.25rem; }
+    .dep-sm-auth { display:flex; align-items:center; gap:.7rem; }
+    .dep-av { width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg,#8A000F,var(--red)); display:flex; align-items:center; justify-content:center; font-size:.74rem; font-weight:700; color:#fff; flex-shrink:0; }
+    .dep-info strong { display:block; font-size:.82rem; font-weight:600; color:var(--text); }
+    .dep-info span { font-size:.74rem; color:var(--text-dim); }
+
+    /* ── CTA FINAL — caixa gradiente escura ── */
+    .s-cta { background:var(--bg-1); padding:4rem 0 8rem; }
+    .cta-box {
+      background:linear-gradient(135deg, var(--red-dim) 0%, var(--red) 100%);
+      border:1px solid rgba(195,16,39,.3); border-radius:var(--radius);
+      padding:7rem 2rem; text-align:center; position:relative; overflow:hidden;
+    }
+    .cta-box::before {
+      content:''; position:absolute; inset:0;
+      background-image:radial-gradient(rgba(255,255,255,.04) 1px, transparent 1px);
+      background-size:30px 30px; pointer-events:none;
+    }
+    .cta-box .s-label { position:relative; color:rgba(255,255,255,.6); border-color:rgba(255,255,255,.2); background:rgba(255,255,255,.07); }
+    .cta-box .s-title { position:relative; max-width:700px; margin:0 auto 1rem; color:#fff; }
+    .cta-box .s-title .ac { color:rgba(255,255,255,.75) !important; font-weight:300; font-family:'Cormorant Garamond',serif; font-style:italic; text-transform:none; }
+    .cta-box .s-sub { position:relative; text-align:center; margin:0 auto 2.5rem; color:rgba(255,255,255,.6) !important; }
+    /* ── FORMULÁRIO WHATSAPP — WIZARD PASSO A PASSO ── */
+    .cta-form {
+      position:relative; max-width:520px; margin:0 auto;
+      background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16);
+      border-radius:var(--radius); padding:2.5rem 2.25rem 2rem;
+      text-align:left; backdrop-filter:blur(6px); overflow:hidden;
+    }
+
+    /* Barra de progresso */
+    .form-progress { height:3px; background:rgba(255,255,255,.15); border-radius:3px; margin-bottom:2rem; overflow:hidden; }
+    .form-progress-bar { height:100%; width:16.66%; background:#fff; border-radius:3px; transition:width .4s ease; }
+
+    .form-step-count { font-size:.68rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:rgba(255,255,255,.45); margin-bottom:.6rem; }
+
+    /* Steps: só um visível por vez */
+    .form-step { display:none; }
+    .form-step.active { display:block; animation:stepIn .35s ease; }
+    @keyframes stepIn { from{opacity:0; transform:translateX(14px);} to{opacity:1; transform:translateX(0);} }
+
+    .form-question {
+      font-family:'Cormorant Garamond', serif; font-style:italic; font-weight:700;
+      font-size:1.5rem; line-height:1.3; color:#fff; margin-bottom:1.1rem;
+    }
+    .form-hint { font-size:.78rem; color:rgba(255,255,255,.45); margin-top:-.75rem; margin-bottom:1.25rem; }
+
+    .cta-form input, .cta-form textarea {
+      width:100%; background:rgba(255,255,255,.95); border:1.5px solid transparent;
+      border-radius:9px; padding:.9rem 1rem; font-size:.95rem; font-family:var(--font-body);
+      color:var(--text); transition:border-color .2s;
+    }
+    .cta-form input:focus, .cta-form textarea:focus { outline:none; border-color:#fff; }
+    .cta-form input.err, .cta-form textarea.err { border-color:#ffb3b3; background:#fff5f5; }
+    .cta-form textarea { resize:none; }
+
+    /* Chips de segmento — seleção única e interativa */
+    .form-chips { display:flex; flex-wrap:wrap; gap:.6rem; }
+    .form-chip {
+      font-size:.82rem; font-weight:500; color:#fff;
+      background:rgba(255,255,255,.1); border:1.5px solid rgba(255,255,255,.25);
+      padding:.6rem 1.1rem; border-radius:var(--radius-pill); cursor:pointer;
+      transition:all .18s; font-family:var(--font-body);
+    }
+    .form-chip:hover { border-color:rgba(255,255,255,.55); }
+    .form-chip.sel { background:#fff; color:var(--red); border-color:#fff; font-weight:700; }
+
+    /* Navegação entre passos */
+    .form-nav { display:flex; align-items:center; gap:.85rem; margin-top:1.75rem; }
+    .form-btn-next {
+      flex:1; display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
+      font-size:.88rem; letter-spacing:.02em; font-weight:700;
+      color:var(--red); background:#fff; padding:.85rem 1.5rem; border-radius:var(--radius-pill);
+      border:none; cursor:pointer; transition:transform .18s, background .18s; font-family:var(--font-body);
+    }
+    .form-btn-next:hover { transform:translateY(-1px); background:#f5f5f5; }
+    .form-btn-back {
+      font-size:.8rem; font-weight:600; color:rgba(255,255,255,.55);
+      background:none; border:none; cursor:pointer; padding:.85rem .5rem;
+      transition:color .18s; font-family:var(--font-body); white-space:nowrap;
+    }
+    .form-btn-back:hover { color:#fff; }
+    .form-nav .btn-wpp { flex:1; width:auto; }
+    .form-btn-skip {
+      font-size:.78rem; font-weight:500; color:rgba(255,255,255,.4);
+      background:none; border:none; cursor:pointer; text-decoration:underline;
+      text-underline-offset:3px; padding:0; margin-top:.9rem; display:block; font-family:var(--font-body);
+    }
+    .form-btn-skip:hover { color:rgba(255,255,255,.7); }
+
+    /* Passo final — revisão */
+    .form-review {
+      background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.15);
+      border-radius:10px; padding:1.1rem 1.25rem; margin-bottom:1.5rem;
+    }
+    .form-review-row { display:flex; justify-content:space-between; gap:1rem; padding:.5rem 0; border-bottom:1px solid rgba(255,255,255,.08); }
+    .form-review-row:last-child { border-bottom:none; }
+    .form-review-row span:first-child { font-size:.75rem; color:rgba(255,255,255,.45); flex-shrink:0; }
+    .form-review-row span:last-child { font-size:.85rem; color:#fff; font-weight:600; text-align:right; }
+
+    .btn-wpp {
+      position:relative; display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
+      font-size:.88rem; letter-spacing:.04em; text-transform:uppercase; font-weight:700;
+      color:#fff; background:#25D366; padding:.9rem 2.2rem; border-radius:var(--radius-pill);
+      transition:background .2s, transform .2s; border:none; cursor:pointer; font-family:var(--font-body);
+      width:100%;
+    }
+    .btn-wpp:hover { background:#1ebe59; transform:translateY(-2px); }
+    .cta-addr { position:relative; display:block; margin-top:1.75rem; font-size:.73rem; letter-spacing:.06em; text-transform:uppercase; color:rgba(255,255,255,.3); line-height:1.65; font-style:normal; }
+    .cta-form-note {
+      font-size:.72rem; color:rgba(255,255,255,.45); text-align:center;
+      margin-top:.9rem; line-height:1.5;
+    }
+
+    /* ── FOOTER ── */
+    .footer { background:var(--bg-1); border-top:1px solid var(--border); padding:4rem 0 2rem; }
+    .footer-inner { display:grid; grid-template-columns:1.5fr 1fr 1fr; gap:4rem; margin-bottom:3rem; align-items:start; }
+    .footer-brand { font-family:var(--font-display); font-size:1.4rem; font-weight:700; letter-spacing:0; color:var(--red); text-transform:uppercase; }
+    .footer-brand p { font-family:var(--font-body); font-size:.82rem; color:var(--text-dim); line-height:1.7; margin-top:.7rem; max-width:260px; font-weight:300; }
+    .footer-col h5 { font-size:.7rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--text-dim); margin-bottom:1.2rem; }
+    .footer-col a { display:flex; align-items:center; gap:.5rem; font-size:.85rem; color:var(--text-dim); margin-bottom:.65rem; transition:color .2s; font-weight:300; }
+    .footer-col a:hover { color:var(--text); }
+    .footer-col a i { font-size:.82rem; color:var(--red); flex-shrink:0; }
+    .footer-bottom { padding-top:1.75rem; border-top:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem; }
+    .footer-bottom p { font-size:.74rem; color:var(--text-faint); }
+    .back-top { font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; color:var(--red); transition:color .2s; }
+    .back-top:hover { color:var(--red-dim); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 960px) {
+      .nav-links, .btn-nav { display:none; }
+      .hamburger { display:flex; }
+      .sobre-grid { grid-template-columns:1fr; }
+      .sobre-vl { display:none; }
+      .sobre-l { padding-right:0; margin-bottom:3rem; }
+      .sobre-r { padding-left:0; }
+      .dif-inner { grid-template-columns:1fr; gap:3rem; }
+      .dif-card { position:static; }
+      .dep-grid { grid-template-columns:1fr; }
+      .dep-small { border-right:none; border-bottom:1px solid var(--border); padding:1.75rem 0; }
+      .dep-small:last-child { border-bottom:none; }
+      .footer-inner { grid-template-columns:1fr; gap:2.5rem; }
+      .seg-grid { grid-template-columns:repeat(3,1fr); }
+    }
+    @media (max-width: 768px) {
+      section { padding:5rem 0; }
+      .s-cta { padding:3rem 0 5rem; }
+      .gps-step { grid-template-columns:70px 1fr; }
+      .gps-num { font-size:3.5rem; }
+      .gps-title { font-size:1.35rem; }
+      .sv-item { flex-wrap:wrap; border-radius:var(--radius); }
+      .sv-item:nth-child(even) { margin-left:0; }
+      .sv-tags { align-items:flex-start; min-width:auto; flex-direction:row; flex-wrap:wrap; }
+      .servicos-head { grid-template-columns:1fr; gap:1.5rem; }
+      /* (regras de sobre-stats removidas) */
+      .hero-stats { display:grid; grid-template-columns:1fr 1fr; width:100%; border-radius:var(--radius); }
+      .hstat { border-right:1px solid rgba(255,255,255,.12); border-bottom:1px solid rgba(255,255,255,.12); text-align:left; padding:1.1rem 1.25rem; }
+      .hstat:nth-child(2n) { border-right:none; }
+      .hstat:nth-child(3), .hstat:nth-child(4) { border-bottom:none; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding-top:calc(var(--header-h) + 2.5rem); padding-bottom:7.5rem; }
+      .hero-stats { margin-bottom:.5rem; }
+      .seg-grid { grid-template-columns:repeat(2,1fr); }
+      .gps-step { grid-template-columns:1fr; }
+      .gps-num { margin-bottom:.5rem; }
+      .cta-box { padding:4rem 1.5rem; }
+      .frase-line span { font-size:clamp(2.5rem,9vw,5rem); }
+      .dep-featured { text-align:left; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .ticker-track { animation:none; }
+      #wppFixed { animation:none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- WHATSAPP FLUTUANTE -->
+<a href="https://wa.me/5582999296668" id="wppFixed" target="_blank" aria-label="Falar no WhatsApp">
+  <i class="bi bi-whatsapp"></i>
+</a>
+
+<!-- ============================================================ HEADER -->
+<header class="header on-hero" id="header">
+  <div class="wrap header-inner">
+    <a href="#inicio" class="logo-wrap">
+      <img src="logo.jpeg" alt="Amarkante" class="logo-img" />
+      <span class="logo-mark">AMARKANTE</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#sobre">Sobre</a>
+      <a href="#metodo">Método GPS</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#diferenciais">Diferenciais</a>
+      <a href="#depoimentos">Depoimentos</a>
+    </nav>
+    <a href="https://wa.me/5582999296668" class="btn-nav" target="_blank">
+      <i class="bi bi-whatsapp"></i> WhatsApp
+    </a>
+    <button class="hamburger" id="hamburger" aria-label="Abrir menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- MENU FULLSCREEN -->
+<div class="menu-fs" id="menuFs" role="dialog" aria-modal="true">
+  <a href="#sobre">Sobre</a>
+  <a href="#metodo">Método GPS</a>
+  <a href="#servicos">Serviços</a>
+  <a href="#diferenciais">Diferenciais</a>
+  <a href="#depoimentos">Depoimentos</a>
+  <a href="https://wa.me/5582999296668" class="btn-fs" target="_blank">
+    <i class="bi bi-whatsapp"></i> Falar no WhatsApp
+  </a>
+</div>
+
+<!-- ============================================================ HERO -->
+<section id="inicio" class="hero">
+  <div class="hero-glow"></div>
+  <div class="wrap hero-inner">
+    <div class="hero-logo-wrap" data-aos="fade-up">
+      <img src="logo.jpeg" alt="Amarkante" />
+    </div>
+    <div class="hero-brand" data-aos="fade-up" data-aos-delay="60">Amarkante</div>
+    <div class="hero-tagline" data-aos="fade-up" data-aos-delay="100">Gestão de Processos</div>
+    <div class="hero-ctas" data-aos="fade-up" data-aos-delay="160">
+      <a href="https://wa.me/5582999296668" class="btn-primary" target="_blank">
+        <i class="bi bi-whatsapp"></i> Falar pelo WhatsApp
+      </a>
+      <a href="#metodo" class="btn-ghost-w">Conhecer o método →</a>
+    </div>
+    <div class="hero-stats" data-aos="fade-up" data-aos-delay="220">
+      <div class="hstat">
+        <div class="hstat-n">20<span class="u"> anos</span></div>
+        <div class="hstat-l">no mercado</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-n">96<span class="u">%</span></div>
+        <div class="hstat-l">satisfação</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-n">+50</div>
+        <div class="hstat-l">empresas atendidas</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-n">GPS</div>
+        <div class="hstat-l">método exclusivo</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-wave"></div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap" aria-hidden="true">
+  <div class="ticker-track">
+    <span class="t">GPS (Gestão Por Setor)</span><span class="d">◆</span>
+    <span class="t">Gestão da Qualidade</span><span class="d">◆</span>
+    <span class="t">Marketing e Vendas</span><span class="d">◆</span>
+    <span class="t">Treinamento de Equipes</span><span class="d">◆</span>
+    <span class="t">Diagnóstico Empresarial</span><span class="d">◆</span>
+    <span class="t">Responsabilidade Social</span><span class="d">◆</span>
+    <span class="t">GPS (Gestão Por Setor)</span><span class="d">◆</span>
+    <span class="t">Gestão da Qualidade</span><span class="d">◆</span>
+    <span class="t">Marketing e Vendas</span><span class="d">◆</span>
+    <span class="t">Treinamento de Equipes</span><span class="d">◆</span>
+    <span class="t">Diagnóstico Empresarial</span><span class="d">◆</span>
+    <span class="t">Responsabilidade Social</span><span class="d">◆</span>
+  </div>
+</div>
+
+<!-- ============================================================ SOBRE -->
+<section id="sobre" class="s-sobre">
+  <div class="wrap">
+    <div data-aos="fade-up">
+      <div class="s-label">Sobre a empresa</div>
+    </div>
+    <div class="sobre-grid">
+      <div class="sobre-l" data-aos="fade-right">
+        <h2 class="sobre-h">Há 20 anos <em>construindo</em> negócios mais sólidos no Nordeste.</h2>
+        <p class="sobre-p">A Amarkante nasceu da convicção de que consultoria de qualidade não se entrega em pastas e apresentações. Ela se constrói junto, dentro da operação do cliente.</p>
+        <p class="sobre-p">Desde 2007, trabalhamos ao lado de gestores e donos de pequenas e médias empresas em Alagoas, ajudando a estruturar processos, profissionalizar equipes e criar sistemas que funcionam sem depender de um único nome.</p>
+      </div>
+      <div class="sobre-vl"></div>
+      <div class="sobre-r" data-aos="fade-left" data-aos-delay="100">
+        <p class="sobre-quote">"Não fazemos consultoria de fora. Entramos na sua operação e construímos juntos, até os resultados virarem rotina."</p>
+        <p class="sobre-cite">André Farias · Diretor da Amarkante</p>
+        <div class="sobre-pillars">
+          <div class="sp"><span class="sp-n">01</span><div><strong>Presença ativa no negócio</strong><p>Estamos dentro da operação: participamos de reuniões, treinamentos e alinhamentos com sua equipe.</p></div></div>
+          <div class="sp"><span class="sp-n">02</span><div><strong>Soluções feitas para sua realidade</strong><p>Cada plano de ação é construído com base no diagnóstico real do seu negócio, setor e equipe.</p></div></div>
+          <div class="sp"><span class="sp-n">03</span><div><strong>Raízes e conhecimento local</strong><p>20 anos em Maceió nos deram um entendimento profundo do mercado alagoano, por dentro.</p></div></div>
+          <div class="sp"><span class="sp-n">04</span><div><strong>Compromisso com a comunidade</strong><p>Além das empresas, desenvolvemos ações sociais em municípios alagoanos, levando gestão onde é mais necessário.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ MÉTODO GPS -->
+<section id="metodo" class="s-metodo">
+  <div class="wrap">
+    <div class="metodo-intro" data-aos="fade-up">
+      <div class="s-label">Como trabalhamos</div>
+      <h2 class="s-title">O método <span class="ac">GPS</span> em três etapas</h2>
+      <p>Gestão Por Setor é a metodologia desenvolvida pela Amarkante para mapear, alinhar e evoluir a gestão de cada área do seu negócio, de forma prática, personalizada e mensurável. Não é teoria. É processo.</p>
+    </div>
+    <div class="gps-steps">
+      <div class="gps-step" data-aos="fade-up">
+        <div class="gps-num">01</div>
+        <div class="gps-body">
+          <div class="gps-tag">Fase 01 · Conhecimento</div>
+          <h3 class="gps-title">Diagnóstico Empresarial</h3>
+          <p class="gps-desc">Antes de propor qualquer solução, precisamos entender a fundo onde o negócio está. Levantamos dados, conversamos com equipes e mapeamos cada setor, identificando gargalos, processos sem responsável e oportunidades de melhoria imediata. É aqui que separamos sintomas de causas reais.</p>
+          <div class="gps-pills">
+            <span class="gps-pill">Relatório de diagnóstico</span>
+            <span class="gps-pill">Mapa de processos</span>
+            <span class="gps-pill">Matriz de prioridades</span>
+          </div>
+        </div>
+      </div>
+      <div class="gps-step" data-aos="fade-up" data-aos-delay="80">
+        <div class="gps-num">02</div>
+        <div class="gps-body">
+          <div class="gps-tag">Fase 02 · Estratégia</div>
+          <h3 class="gps-title">Plano de Ação Personalizado</h3>
+          <p class="gps-desc">Com o diagnóstico em mãos, desenvolvemos um plano de ação sob medida para a sua realidade. Cada iniciativa tem responsável, prazo e indicador de resultado claro, sem planos genéricos que ficam na gaveta. A equipe participa desde o início, o que garante adesão real às mudanças.</p>
+          <div class="gps-pills">
+            <span class="gps-pill">Plano detalhado</span>
+            <span class="gps-pill">Definição de KPIs</span>
+            <span class="gps-pill">Papéis e responsabilidades</span>
+          </div>
+        </div>
+      </div>
+      <div class="gps-step" data-aos="fade-up" data-aos-delay="160">
+        <div class="gps-num">03</div>
+        <div class="gps-body">
+          <div class="gps-tag">Fase 03 · Execução</div>
+          <h3 class="gps-title">Acompanhamento Ativo</h3>
+          <p class="gps-desc">Não entregamos o plano e sumimos. Acompanhamos de perto a implementação, presentes nas reuniões, alinhamentos e treinamentos, até que os resultados virem rotina e a equipe ganhe autonomia real. O objetivo é que, no final, vocês não precisem mais de nós.</p>
+          <div class="gps-pills">
+            <span class="gps-pill">Reuniões semanais</span>
+            <span class="gps-pill">Relatórios de progresso</span>
+            <span class="gps-pill">Ajustes contínuos</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ S-FRASE TIPOGRÁFICA -->
+<section class="s-frase" aria-hidden="true">
+  <div class="frase-bloco">
+    <div class="frase-line" data-aos="fade-right">
+      <span>GESTÃO</span>
+      <div class="frase-rule"></div>
+    </div>
+    <div class="frase-line c" data-aos="fade-up" data-aos-delay="80">
+      <div class="frase-rule"></div>
+      <span class="ac">QUE</span>
+      <div class="frase-rule"></div>
+    </div>
+    <div class="frase-line r" data-aos="fade-left" data-aos-delay="160">
+      <div class="frase-rule"></div>
+      <span class="lt">gera resultado.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ SERVIÇOS -->
+<section id="servicos" class="s-servicos">
+  <div class="wrap">
+    <div class="servicos-head">
+      <div data-aos="fade-up">
+        <div class="s-label">O que fazemos</div>
+        <h2 class="s-title">Soluções para <span class="ac">cada etapa</span><br><span class="lt">do seu negócio</span></h2>
+      </div>
+      <div data-aos="fade-up" data-aos-delay="80">
+        <p class="servicos-head-r">Oferecemos tudo que você precisa para estruturar e escalar a gestão da sua empresa, do diagnóstico ao acompanhamento contínuo.</p>
+        <a href="https://wa.me/5582999296668" class="btn-red" target="_blank" style="margin-top:1.5rem">
+          Solicitar diagnóstico gratuito →
+        </a>
+      </div>
+    </div>
+    <div class="sv-list">
+      <div class="sv-item" data-aos="fade-up" data-aos-delay="80">
+        <div class="sv-num">01</div>
+        <div class="sv-body">
+          <h3>Gestão da Qualidade</h3>
+          <p>Implantamos a cultura da qualidade como prática diária, não como auditoria anual. Atuamos junto à equipe criando processos, padrões e rotinas que reduzem retrabalho e aumentam a satisfação do cliente.</p>
+        </div>
+        <div class="sv-tags"><span>Processos</span><span>Operações</span><span>PMEs</span></div>
+      </div>
+      <div class="sv-item" data-aos="fade-up" data-aos-delay="140">
+        <div class="sv-num">02</div>
+        <div class="sv-body">
+          <h3>GPS (Gestão Por Setor)</h3>
+          <p>Nossa metodologia proprietária que organiza e alinha cada setor da empresa com clareza de papéis, metas e indicadores. Aplicável a qualquer porte, do comércio de bairro à prestação de serviços especializada.</p>
+        </div>
+        <div class="sv-tags"><span>Método exclusivo</span><span>Diagnóstico</span><span>Resultados</span></div>
+      </div>
+      <div class="sv-item" data-aos="fade-up" data-aos-delay="200">
+        <div class="sv-num">03</div>
+        <div class="sv-body">
+          <h3>Marketing e Vendas</h3>
+          <p>Estratégias de posicionamento, atração e conversão pensadas para a realidade do seu negócio. Não vendemos fórmulas. Construímos com você um caminho sustentável de crescimento baseado no seu mercado.</p>
+        </div>
+        <div class="sv-tags"><span>Crescimento</span><span>Conversão</span><span>Posicionamento</span></div>
+      </div>
+      <div class="sv-item" data-aos="fade-up" data-aos-delay="260">
+        <div class="sv-num">04</div>
+        <div class="sv-body">
+          <h3>Treinamento de Equipes</h3>
+          <p>Capacitações práticas voltadas para atendimento, liderança situacional e alinhamento de times. Desenvolvemos pessoas que levam o negócio para frente de forma autônoma, sem depender do gestor para cada decisão.</p>
+        </div>
+        <div class="sv-tags"><span>Capital humano</span><span>Liderança</span><span>Atendimento</span></div>
+      </div>
+      <div class="sv-item" data-aos="fade-up" data-aos-delay="320">
+        <div class="sv-num">05</div>
+        <div class="sv-body">
+          <h3>Diagnóstico Empresarial</h3>
+          <p>Para quem quer entender onde está antes de decidir o próximo passo. Relatório completo com prioridades, riscos e recomendações práticas, sem enrolação e sem planos que ficam na gaveta.</p>
+        </div>
+        <div class="sv-tags"><span>Análise</span><span>Relatório</span><span>Decisão</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ SEGMENTOS -->
+<section class="s-seg">
+  <div class="wrap">
+    <div class="seg-head" data-aos="fade-up">
+      <div class="s-label">Público-Alvo</div>
+      <h2 class="s-title">Para quem é <span class="ac">nosso serviço</span></h2>
+      <p class="s-sub center">Atendemos empresas de todos os setores que querem crescer de forma estruturada e previsível.</p>
+    </div>
+    <div class="seg-grid" data-aos="fade-up" data-aos-delay="100">
+      <div class="seg-cell"><div class="seg-icon"><i class="bi bi-shop"></i></div><span>Comércio</span></div>
+      <div class="seg-cell"><div class="seg-icon"><i class="bi bi-heart-pulse-fill"></i></div><span>Saúde e Bem-estar</span></div>
+      <div class="seg-cell"><div class="seg-icon"><i class="bi bi-egg-fried"></i></div><span>Alimentação</span></div>
+      <div class="seg-cell"><div class="seg-icon"><i class="bi bi-book-fill"></i></div><span>Educação</span></div>
+      <div class="seg-cell"><div class="seg-icon"><i class="bi bi-hammer"></i></div><span>Construção</span></div>
+      <div class="seg-cell"><div class="seg-icon"><i class="bi bi-briefcase-fill"></i></div><span>Serviços Profissionais</span></div>
+      <div class="seg-cell"><div class="seg-icon"><i class="bi bi-scales"></i></div><span>Advocacia</span></div>
+      <div class="seg-cell"><div class="seg-icon"><i class="bi bi-scissors"></i></div><span>Beleza e Estética</span></div>
+      <div class="seg-cell"><div class="seg-icon"><i class="bi bi-truck"></i></div><span>Logística</span></div>
+      <div class="seg-cell"><div class="seg-icon"><i class="bi bi-cpu-fill"></i></div><span>Tecnologia</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ DIFERENCIAIS -->
+<section id="diferenciais" class="s-dif">
+  <div class="wrap">
+    <div class="dif-inner">
+      <div data-aos="fade-right">
+        <div class="s-label">Por que a Amarkante</div>
+        <h2 class="s-title">Por que nos <span class="ac">escolher?</span></h2>
+        <ul class="dif-list">
+          <li data-aos="fade-right" data-aos-delay="80"><i class="bi bi-person-check-fill"></i> Consultoria de dentro pra fora: estamos na operação</li>
+          <li data-aos="fade-right" data-aos-delay="140"><i class="bi bi-diagram-3-fill"></i> Metodologia GPS exclusiva e personalizada</li>
+          <li data-aos="fade-right" data-aos-delay="200"><i class="bi bi-graph-up-arrow"></i> Foco em resultados duradouros, não quick wins</li>
+          <li data-aos="fade-right" data-aos-delay="260"><i class="bi bi-geo-alt-fill"></i> 20 anos de profundo conhecimento do mercado local</li>
+          <li data-aos="fade-right" data-aos-delay="320"><i class="bi bi-shield-check"></i> Processo transparente com indicadores claros</li>
+        </ul>
+      </div>
+      <div data-aos="fade-left" data-aos-delay="120">
+        <div class="dif-card">
+          <div class="dif-card-icon"><i class="bi bi-bullseye"></i></div>
+          <p class="dif-card-pre">Nosso objetivo não é entregar relatórios.</p>
+          <p class="dif-card-main">Nosso objetivo é entregar <em>resultado real.</em></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ DEPOIMENTOS -->
+<section id="depoimentos" class="s-dep">
+  <div class="wrap">
+    <div class="dep-head" data-aos="fade-up">
+      <div class="s-label">Depoimentos</div>
+      <h2 class="s-title">O que nossos <span class="ac">clientes</span> dizem</h2>
+      <p class="s-sub center">Resultados reais de quem confiou na Amarkante para transformar a gestão do seu negócio.</p>
+    </div>
+    <div class="dep-featured" data-aos="fade-up">
+      <div class="dep-stars">★★★★★</div>
+      <div class="dep-ql">"</div>
+      <p class="dep-text">"A Amarkante não vem, apresenta uma proposta e vai embora. Eles ficam. Participaram das nossas reuniões, treinaram nossa equipe e estiveram presentes quando as coisas precisavam mudar de verdade."</p>
+      <p class="dep-author">Ricardo S. · Empresário · Maceió, AL</p>
+    </div>
+    <div class="dep-grid">
+      <div class="dep-small" data-aos="fade-right">
+        <div class="dep-sm-stars">★★★★★</div>
+        <p>"Com o GPS, cada setor da nossa empresa passou a ter clareza do que fazer e como medir. Em poucos meses, reduzimos o retrabalho de forma significativa e a equipe ficou muito mais alinhada."</p>
+        <div class="dep-sm-auth">
+          <div class="dep-av">MA</div>
+          <div class="dep-info"><strong>Maria A.</strong><span>Gestora comercial · Maceió</span></div>
+        </div>
+      </div>
+      <div class="dep-small" data-aos="fade-left">
+        <div class="dep-sm-stars">★★★★★</div>
+        <p>"Recomendo sem hesitar. A abordagem é completamente diferente: personalizada, prática e com acompanhamento real. Não é consultoria de prateleira. É feita pra você, pro seu negócio."</p>
+        <div class="dep-sm-auth">
+          <div class="dep-av">CL</div>
+          <div class="dep-info"><strong>Carla L.</strong><span>Diretora · PME local</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ CTA FINAL -->
+<section class="s-cta" id="contato">
+  <div class="wrap">
+    <div class="cta-box" data-aos="fade-up">
+      <div class="s-label">Vamos Conversar</div>
+      <h2 class="s-title">Pronto para dar o<br>próximo <span class="ac">passo?</span></h2>
+      <p class="s-sub" style="margin-left:auto;margin-right:auto;text-align:center">Conte um pouco sobre sua empresa e fale direto com um especialista. Assim já chegamos ao WhatsApp com o contexto certo.</p>
+
+      <form class="cta-form" id="ctaForm">
+        <div class="form-progress"><div class="form-progress-bar" id="formBar"></div></div>
+
+        <!-- Passo 1: Nome -->
+        <div class="form-step active" data-step="1">
+          <div class="form-step-count">Pergunta 1 de 5</div>
+          <p class="form-question">Qual é o seu nome?</p>
+          <input type="text" id="fName" placeholder="Ex: Ricardo Silva" autocomplete="off" />
+          <div class="form-nav">
+            <button type="button" class="form-btn-next" data-next>Continuar →</button>
+          </div>
+        </div>
+
+        <!-- Passo 2: Empresa -->
+        <div class="form-step" data-step="2">
+          <div class="form-step-count">Pergunta 2 de 5</div>
+          <p class="form-question">Qual o nome da sua empresa?</p>
+          <input type="text" id="fCompany" placeholder="Nome do negócio" autocomplete="off" />
+          <div class="form-nav">
+            <button type="button" class="form-btn-back" data-back>← Voltar</button>
+            <button type="button" class="form-btn-next" data-next>Continuar →</button>
+          </div>
+        </div>
+
+        <!-- Passo 3: Segmento -->
+        <div class="form-step" data-step="3">
+          <div class="form-step-count">Pergunta 3 de 5</div>
+          <p class="form-question">Qual o segmento do seu negócio?</p>
+          <p class="form-hint">Toque para selecionar</p>
+          <div class="form-chips" id="fSegmentChips">
+            <button type="button" class="form-chip" data-value="Comércio">Comércio</button>
+            <button type="button" class="form-chip" data-value="Saúde e Bem-estar">Saúde e Bem-estar</button>
+            <button type="button" class="form-chip" data-value="Alimentação">Alimentação</button>
+            <button type="button" class="form-chip" data-value="Educação">Educação</button>
+            <button type="button" class="form-chip" data-value="Construção">Construção</button>
+            <button type="button" class="form-chip" data-value="Serviços Profissionais">Serviços Profissionais</button>
+            <button type="button" class="form-chip" data-value="Advocacia e Contabilidade">Advocacia e Contabilidade</button>
+            <button type="button" class="form-chip" data-value="Beleza e Estética">Beleza e Estética</button>
+            <button type="button" class="form-chip" data-value="Logística">Logística</button>
+            <button type="button" class="form-chip" data-value="Tecnologia">Tecnologia</button>
+            <button type="button" class="form-chip" data-value="Outro">Outro</button>
+          </div>
+          <div class="form-nav">
+            <button type="button" class="form-btn-back" data-back>← Voltar</button>
+          </div>
+          <button type="button" class="form-btn-skip" data-skip>Prefiro não informar</button>
+        </div>
+
+        <!-- Passo 4: Desafio -->
+        <div class="form-step" data-step="4">
+          <div class="form-step-count">Pergunta 4 de 5</div>
+          <p class="form-question">Qual o principal desafio da empresa hoje?</p>
+          <textarea id="fChallenge" rows="3" placeholder="Ex: falta de processos, equipe desalinhada, dificuldade em vender mais..."></textarea>
+          <div class="form-nav">
+            <button type="button" class="form-btn-back" data-back>← Voltar</button>
+            <button type="button" class="form-btn-next" data-next>Continuar →</button>
+          </div>
+        </div>
+
+        <!-- Passo 5: Telefone -->
+        <div class="form-step" data-step="5">
+          <div class="form-step-count">Pergunta 5 de 5</div>
+          <p class="form-question">Qual o melhor telefone para contato?</p>
+          <p class="form-hint">Opcional</p>
+          <input type="tel" id="fPhone" placeholder="(82) 9 0000-0000" autocomplete="off" />
+          <div class="form-nav">
+            <button type="button" class="form-btn-back" data-back>← Voltar</button>
+            <button type="button" class="form-btn-next" data-next>Revisar →</button>
+          </div>
+        </div>
+
+        <!-- Passo 6: Revisão e envio -->
+        <div class="form-step" data-step="6">
+          <p class="form-question">Confere se está tudo certo</p>
+          <div class="form-review" id="formReview"></div>
+          <div class="form-nav">
+            <button type="button" class="form-btn-back" data-back>← Voltar</button>
+            <button type="button" id="fSubmit" class="btn-wpp">
+              <i class="bi bi-whatsapp"></i> Enviar
+            </button>
+          </div>
+        </div>
+
+        <p class="cta-form-note">Ao enviar, o WhatsApp abre com sua mensagem já preenchida. É só confirmar o envio.</p>
+      </form>
+
+      <address class="cta-addr">
+        Rua Jangadeiros Alagoanos, 1188, Ed. Millenium Tower, Sala 301, Pajuçara, Maceió, AL<br>
+        atendimento@amarkanteconsultoria.com.br · (82) 3221-3456
+      </address>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ FOOTER -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">Amarkante</div>
+        <p>Consultoria em Gestão Empresarial. Há 20 anos transformando PMEs no Nordeste com o método GPS (Gestão Por Setor).</p>
+      </div>
+      <div>
+        <div class="footer-col">
+          <h5>Navegação</h5>
+          <a href="#sobre">Sobre a empresa</a>
+          <a href="#metodo">Método GPS</a>
+          <a href="#servicos">Serviços</a>
+          <a href="#diferenciais">Diferenciais</a>
+          <a href="#depoimentos">Depoimentos</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col">
+          <h5>Contato</h5>
+          <a href="https://wa.me/5582999296668" target="_blank"><i class="bi bi-whatsapp"></i>(82) 99929-6668</a>
+          <a href="tel:+558232213456"><i class="bi bi-telephone-fill"></i>(82) 3221-3456</a>
+          <a href="mailto:atendimento@amarkanteconsultoria.com.br"><i class="bi bi-envelope-fill"></i>atendimento@amarkanteconsultoria.com.br</a>
+          <a href="#"><i class="bi bi-instagram"></i>@amarkanteconsultoria</a>
+          <a href="#" style="align-items:flex-start; gap:.5rem"><i class="bi bi-geo-alt-fill" style="margin-top:3px"></i><span>Rua Jangadeiros Alagoanos, 1188<br>Ed. Millenium Tower, Sala 301<br>Pajuçara · Maceió, AL</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Amarkante Consultoria em Marketing Ltda. · CNPJ 09.143.974/0001-07</p>
+      <a href="#inicio" class="back-top">↑ Voltar ao topo</a>
+    </div>
+  </div>
+</footer>
+
+<!-- AOS -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>AOS.init({ once: true, duration: 850, offset: 50 });</script>
+
+<script>
+  /* ── Menu mobile ── */
+  const hamburger = document.getElementById('hamburger');
+  const menuFs    = document.getElementById('menuFs');
+  const menuLinks = document.querySelectorAll('.menu-fs a');
+
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    menuFs.classList.toggle('open');
+    document.body.style.overflow = menuFs.classList.contains('open') ? 'hidden' : '';
+  });
+  menuLinks.forEach(l => l.addEventListener('click', () => {
+    hamburger.classList.remove('open');
+    menuFs.classList.remove('open');
+    document.body.style.overflow = '';
+  }));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      hamburger.classList.remove('open');
+      menuFs.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  });
+
+  /* ── Header — sai do estado "on-hero" ao sair da seção hero ── */
+  const header = document.getElementById('header');
+  const hero   = document.getElementById('inicio');
+  const io = new IntersectionObserver(([e]) => {
+    header.classList.toggle('on-hero', e.isIntersecting);
+  }, { threshold: 0.05 });
+  io.observe(hero);
+
+  /* ── Wizard do formulário — uma pergunta por vez ── */
+  const steps      = Array.from(document.querySelectorAll('.form-step'));
+  const totalSteps = steps.length;
+  const formBar    = document.getElementById('formBar');
+  let current       = 1;
+  let selectedSegment = '';
+
+  function showStep(n) {
+    steps.forEach(s => s.classList.toggle('active', parseInt(s.dataset.step) === n));
+    formBar.style.width = (n / totalSteps * 100) + '%';
+    current = n;
+    if (n === 6) buildReview();
+    const active = document.querySelector('.form-step.active input, .form-step.active textarea');
+    if (active) setTimeout(() => active.focus(), 250);
+  }
+
+  function clearErr(el) { el.classList.remove('err'); }
+
+  // Botões "Continuar"
+  document.querySelectorAll('[data-next]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const stepEl = btn.closest('.form-step');
+      const n = parseInt(stepEl.dataset.step);
+      if (n === 1) {
+        const f = document.getElementById('fName');
+        clearErr(f);
+        if (!f.value.trim()) { f.classList.add('err'); f.focus(); return; }
+      }
+      if (n === 2) {
+        const f = document.getElementById('fCompany');
+        clearErr(f);
+        if (!f.value.trim()) { f.classList.add('err'); f.focus(); return; }
+      }
+      showStep(n + 1);
+    });
+  });
+
+  // Botões "Voltar"
+  document.querySelectorAll('[data-back]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const n = parseInt(btn.closest('.form-step').dataset.step);
+      showStep(n - 1);
+    });
+  });
+
+  // Botão "Pular" (segmento)
+  document.querySelectorAll('[data-skip]').forEach(btn => {
+    btn.addEventListener('click', () => showStep(4));
+  });
+
+  // Chips de segmento — seleção única, avança automaticamente
+  document.querySelectorAll('#fSegmentChips .form-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('#fSegmentChips .form-chip').forEach(c => c.classList.remove('sel'));
+      chip.classList.add('sel');
+      selectedSegment = chip.dataset.value;
+      setTimeout(() => showStep(4), 320);
+    });
+  });
+
+  // Enter avança para o próximo passo em campos de texto simples
+  ['fName', 'fCompany', 'fPhone'].forEach(id => {
+    const el = document.getElementById(id);
+    el.addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const btn = el.closest('.form-step').querySelector('[data-next]');
+        if (btn) btn.click();
+      }
+    });
+  });
+
+  function buildReview() {
+    const name      = document.getElementById('fName').value.trim();
+    const company   = document.getElementById('fCompany').value.trim();
+    const phone     = document.getElementById('fPhone').value.trim();
+    const challenge = document.getElementById('fChallenge').value.trim();
+
+    let rows = `
+      <div class="form-review-row"><span>Nome</span><span>${name}</span></div>
+      <div class="form-review-row"><span>Empresa</span><span>${company}</span></div>
+    `;
+    if (selectedSegment) rows += `<div class="form-review-row"><span>Segmento</span><span>${selectedSegment}</span></div>`;
+    if (challenge)       rows += `<div class="form-review-row"><span>Desafio</span><span>${challenge}</span></div>`;
+    if (phone)           rows += `<div class="form-review-row"><span>Telefone</span><span>${phone}</span></div>`;
+
+    document.getElementById('formReview').innerHTML = rows;
+  }
+
+  document.getElementById('fSubmit').addEventListener('click', () => {
+    const name      = document.getElementById('fName').value.trim();
+    const company   = document.getElementById('fCompany').value.trim();
+    const phone     = document.getElementById('fPhone').value.trim();
+    const challenge = document.getElementById('fChallenge').value.trim();
+
+    let msg = `Olá! Meu nome é ${name}, da empresa ${company}`;
+    if (selectedSegment) msg += `, segmento de ${selectedSegment}`;
+    msg += `.`;
+    if (challenge) msg += ` Principal desafio hoje: ${challenge}.`;
+    if (phone) msg += ` Telefone para contato: ${phone}.`;
+    msg += ` Gostaria de saber mais sobre a consultoria da Amarkante.`;
+
+    const url = `https://wa.me/5582999296668?text=${encodeURIComponent(msg)}`;
+    window.open(url, '_blank');
+  });
+
+  /* ── Smooth scroll com offset do header ── */
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if (!t) return;
+      e.preventDefault();
+      const offset = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 72;
+      window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - offset - 16, behavior: 'smooth' });
+    });
+  });
+</script>
+
+</body>
+</html>
